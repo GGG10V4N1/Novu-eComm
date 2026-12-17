@@ -2,8 +2,6 @@
 
 Backend API para una plataforma de e-commerce desarrollada con **Spring Boot 3.5.x** y **Java 21**.
 
-> **Aplicación desplegada**: https://flat-waterfall-9704.a20226584.workers.dev/
-
 ---
 
 ## Tabla de Contenidos
@@ -144,15 +142,6 @@ Backend API para una plataforma de e-commerce desarrollada con **Spring Boot 3.5
 3. **Filtro JWT** (`AuthTokenFilter`) → Lee el token primero de la cookie y luego del header `Authorization`. Valida el token, carga `UserDetails` en `SecurityContext`.
 4. **Logout** (`POST /ecomApi/auth/signout`) → El frontend elimina el token de `localStorage` y limpia la cookie residual.
 
-### Nota sobre cookies cross-origin
-El backend sigue seteando la cookie `ecomm-cookie` con atributos configurables, pero el flujo principal de autenticación en producción cloud usa el header `Authorization` porque los navegadores modernos bloquean cookies third-party entre dominios distintos. Los atributos de la cookie quedan configurables vía:
-
-| Propiedad | Variable de entorno | Local | Cloud |
-|-----------|---------------------|-------|-------|
-| `app.cookie.secure` | `APP_COOKIE_SECURE` | `false` | `true` |
-| `app.cookie.same-site` | `APP_COOKIE_SAME_SITE` | `lax` | `none` |
-| `app.cookie.domain` | `APP_COOKIE_DOMAIN` | (vacío) | (vacío) |
-
 ### Roles y Autorización (RBAC)
 | Rol | Permisos |
 |-----|----------|
@@ -273,11 +262,6 @@ spring.web.locale=en_US
 spring.app.jwtSecret=${SPRING_APP_JWT_SECRET}
 spring.app.jwtExpirationMs=${SPRING_APP_JWT_EXPIRATION_MS}
 spring.ecom.app.jwtCookieName=${SPRING_ECOM_APP_JWT_COOKIE_NAME}
-
-# Cookie JWT
-app.cookie.secure=${APP_COOKIE_SECURE:false}
-app.cookie.same-site=${APP_COOKIE_SAME_SITE:lax}
-app.cookie.domain=${APP_COOKIE_DOMAIN:}
 
 # Seguridad Spring
 spring.security.user.name=${SPRING_SECURITY_USER_NAME}

@@ -8,6 +8,7 @@ import com.soft.ecommerce.repository.UserRepository;
 import com.soft.ecommerce.security.jwt.AuthEntryPointJwt;
 import com.soft.ecommerce.security.jwt.AuthTokenFilter;
 import com.soft.ecommerce.security.services.UserDetailsServiceImpl;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -103,7 +104,9 @@ public class WebSecurityConfig implements WebMvcConfigurer {
     }
 
     @Bean
-    public CommandLineRunner initData(RoleRepository roleRepository, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public CommandLineRunner initData(RoleRepository roleRepository, UserRepository userRepository,
+                                      PasswordEncoder passwordEncoder,
+                                      @Value("${app.seed-demo-users:false}") boolean seedDemoUsers) {
         return args -> {
             // Retrieve or create roles
             Role userRole = roleRepository.findByName(AppRole.ROLE_USER)
@@ -123,6 +126,10 @@ public class WebSecurityConfig implements WebMvcConfigurer {
                                                Role newAdminRole = new Role(null,AppRole.ROLE_ADMIN);
                                                return roleRepository.save(newAdminRole);
                                            });
+
+            if (!seedDemoUsers) {
+                return;
+            }
 
             Set<Role> userRoles = Set.of(userRole);
             Set<Role> sellerRoles = Set.of(sellerRole);

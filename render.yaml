@@ -7,7 +7,7 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     autoDeploy: true
-    healthCheckPath: /swagger-ui.html
+    healthCheckPath: /v3/api-docs
     envVars:
       - key: SPRING_SECURITY_USER_NAME
         sync: false
@@ -38,6 +38,8 @@ services:
       - key: APP_COOKIE_SECURE
         value: "true"
       - key: APP_COOKIE_SAME_SITE
-        value: "none"
+        value: "lax"
       - key: APP_COOKIE_DOMAIN
-        sync: false
+        value: ""
+      - key: APP_SEED_DEMO_USERS
+        value: "false"

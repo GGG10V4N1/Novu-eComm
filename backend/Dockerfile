@@ -13,10 +13,9 @@ WORKDIR /app
 # Copiar el JAR construido en el stage de build
 COPY --from=build /app/target/eComm-0.0.1-SNAPSHOT.jar app.jar
 
-# Variables de entorno por defecto (Koyeb las sobreescribe con Env Vars)
-# Heap modesto pero suficiente para Spring Boot con 512MB total de RAM
+# Valores de arranque para un contenedor con memoria limitada (512 MB RAM).
 ENV SERVER_PORT=8080 \
     JAVA_OPTS="-Xmx256m -Xms128m -XX:MaxMetaspaceSize=128m -XX:+UseG1GC"
 
 EXPOSE 8080
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar --server.port=${SERVER_PORT:-8080}"]
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar --server.port=${PORT:-${SERVER_PORT:-8080}}"]
